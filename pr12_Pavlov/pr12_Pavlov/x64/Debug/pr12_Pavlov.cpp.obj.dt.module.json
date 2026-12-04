@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "pr12_Pavlov\\x64\\Debug\\pr12_Pavlov.obj",
+            "outputs": [
+                "pr12_Pavlov\\x64\\Debug\\pr12_Pavlov.cpp.obj.dt.module.json",
+                "pr12_Pavlov\\x64\\Debug\\pr12_Pavlov.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

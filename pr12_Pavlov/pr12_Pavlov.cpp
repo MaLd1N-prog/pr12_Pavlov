@@ -25,11 +25,10 @@ void startProcess(string name, string command) {
 
     si.cb = sizeof(si);
 
-    CreateProcessA(NULL, &command[0], NULL, NULL,
-        FALSE, CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi);
+    CreateProcessA(NULL, &command[0], NULL, NULL, FALSE, CREATE_NEW_CONSOLE, NULL, NULL, &si, &pi);
 
     if (pi.hProcess == NULL) {
-        cout << "Ошибка запуска!\n";
+        cout << "Ошибка запуска!\n" << GetLastError() << "\n";
         return;
     }
 
@@ -96,14 +95,9 @@ void startZadanie() {
         return;
     }
 
-    string path;
-    char file[MAX_PATH];
+   
 
-    GetModuleFileNameA(NULL, file, MAX_PATH);
-    path = file;
-
-    string command = "\"" + path + "\" --zadanie "
-        + to_string(a) + " " + to_string(b);
+    string command = "pr12_Pavlov.exe --zadanie " + to_string(a) + " " + to_string(b);
 
     startProcess("Задание №10", command);
 }
@@ -111,23 +105,15 @@ void startZadanie() {
 
 void startTaskmgr() {
 
-    char path[MAX_PATH];
+    
 
-    GetSystemDirectoryA(path, MAX_PATH);
-
-    string command = "\"";
-    command += path;
-    command += "\\taskmgr.exe\"";
-
-    startProcess("taskmgr.exe", command);
+    startProcess("taskmgr.exe", "taskmgr.exe");
 }
 
 
 void startPing() {
 
-    char path[MAX_PATH];
-
-    GetSystemDirectoryA(path, MAX_PATH);
+   
 
     string address;
     string command;
@@ -143,9 +129,8 @@ void startPing() {
     cout << "Введите IP-адрес: ";
     cin >> address;
 
-    command = "\"";
-    command += path;
-    command += "\\ping.exe\" ";
+    
+    command += "ping.exe ";
 
     if (choice == 1) {
         command += address;
@@ -256,7 +241,7 @@ void closeProcesses() {
 }
 
 int main(int argc, char* argv[]) {
-
+    setlocale(LC_ALL, "ru");
     
     if (argc == 4 && string(argv[1]) == "--zadanie") {
 
@@ -279,6 +264,7 @@ int main(int argc, char* argv[]) {
         cout << "3. Запустить задание №10\n";
         cout << "4. Показать процессы\n";
         cout << "5. Завершить процесс\n";
+
         cout << "0. Выход\n";
 
         cout << "Выберите действие: ";
@@ -305,6 +291,7 @@ int main(int argc, char* argv[]) {
         case 5:
             stopProcess();
             break;
+    
 
         case 0:
             cout << "Выход из программы.\n";
